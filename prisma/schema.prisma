@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CITIZEN
+  OFFICER
+  ADMIN
+}
+enum Status {
+  NEW
+  CLASSIFIED
+  MERGED
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+}
+enum Category {
+  ROAD
+  GARBAGE
+  WATER
+  ELECTRICITY
+  STREETLIGHT
+  DRAINAGE
+  SANITATION
+  HOSTEL
+  WIFI
+  OTHER
+}
+enum ClassifiedBy {
+  LLM
+  FALLBACK
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(CITIZEN)
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+  complaints   Complaint[]
+  assignments  Assignment[]
+  createdAt    DateTime @default(now())
+}
+
+model Department {
+  id         String   @id @default(uuid())
+  name       String   @unique
+  categories Category[]
+  slaHours   Int      @default(48)
+  officers   User[]
+  complaints Complaint[]
+}
+
+model Complaint {
+  id              String    @id @default(uuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id])
+  title           String
+  description     String
+  photoKey        String?
+  lat             Float
+  lng             Float
+  status          Status    @default(NEW)
+  category        Category?
+  severity        Int?      // 1-5
+  summary         String?
+  classifiedBy    ClassifiedBy?
+  departmentId    String?
+  department      Department? @relation(fields: [departmentId], references: [id])
+  parentId        String?
+  parent          Complaint?  @relation("Dup", fields: [parentId], references: [id])
+  duplicates      Complaint[] @relation("Dup")
+  upvotes         Int       @default(0)
+  escalated       Boolean   @default(false)
+  escalationLevel Int       @default(0)
+  rejectReason    String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  resolvedAt      DateTime?
+  assignments     Assignment[]
+  audits          AuditLog[]
+  @@index([status, departmentId])
+  @@index([userId])
+}
+
+model Assignment {
+  id          String   @id @default(uuid())
+  complaintId String
+  complaint   Complaint @relation(fields: [complaintId], references: [id])
+  officerId   String
+  officer     User     @relation(fields: [officerId], references: [id])
+  assignedAt  DateTime @default(now())
+  active      Boolean  @default(true)
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  complaintId String
+  complaint   Complaint @relation(fields: [complaintId], references: [id])
+  fromStatus  Status?
+  toStatus    Status
+  actor       String   // userId or "system:<worker>"
+  note        String?
+  at          DateTime @default(now())
+  @@index([complaintId])
+}
+
+model Notification {
+  id          String   @id @default(uuid())
+  userId      String
+  complaintId String
+  type        String   // assigned | escalated | resolved | merged
+  read        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  @@index([userId, read])
+}
