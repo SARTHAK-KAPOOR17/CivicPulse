@@ -6,6 +6,8 @@ import { env } from '../../shared/env.js';
 import { logger } from '../../shared/logger.js';
 import authRouter, { meRouter } from './routes/auth.js';
 import { requireRole } from './middleware/auth.js';
+import uploadsRouter from './routes/uploads.js';
+import complaintsRouter from './routes/complaints.js';
 import { errorHandler } from './middleware/error.js';
 
 const app = express();
@@ -19,6 +21,8 @@ app.get('/health', health);
 app.get('/api/health', health);
 app.use('/api/auth', authRouter);
 app.use('/api', meRouter);
+app.use('/api/uploads', uploadsRouter);
+app.use('/api/complaints', complaintsRouter);
 // Temporary: proves requireRole works until real officer routes land (Day 5).
 app.get('/api/officer/ping', requireRole('OFFICER', 'ADMIN'), (req, res) => res.json({ ok: true }));
 app.use(errorHandler);

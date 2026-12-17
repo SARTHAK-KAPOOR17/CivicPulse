@@ -34,7 +34,7 @@ Only these packages are allowed. Adding one needs a line here + a reason. Instal
 | bcrypt | 6.0.0 | Password hashing |
 | jsonwebtoken | installed | JWT |
 | socket.io, @socket.io/redis-adapter | | Realtime |
-| @aws-sdk/client-s3, @aws-sdk/s3-request-presigner | | Cloudflare R2 presigned URLs |
+| @aws-sdk/client-s3, @aws-sdk/s3-request-presigner | installed | Cloudflare R2 presigned URLs |
 | multer | | Audio upload for transcribe |
 
 ## workers/

@@ -21,10 +21,10 @@ Do ONE day at a time. Each item lists the files to touch and how to verify. Tick
 - **Verify (done):** Postman/curl: register → login → `/me` works; officer route returns 403 for citizen.
 
 ### Day 3: Complaint API
-- [ ] `POST /uploads/presign` (R2, 5 MB, image types)
-- [ ] `POST /complaints`, `GET /complaints/mine`, `GET /complaints/:id`, `PATCH /complaints/:id/status`
-- [ ] `shared/status.js` transition rules; audit row on every change (Prisma transaction)
-- **Verify:** create complaint → audit row exists; invalid transition returns 409.
+- [x] `POST /uploads/presign` (R2, 5 MB, image types)
+- [x] `POST /complaints`, `GET /complaints/mine`, `GET /complaints/:id`, `PATCH /complaints/:id/status`
+- [x] `shared/status.js` transition rules; audit row on every change (Prisma transaction)
+- **Verify (done):** create complaint → audit row exists; invalid transition returns 409.
 
 ### Day 4: Citizen UI
 - [ ] Vite + React + Tailwind + React Router; auth pages; axios with refresh interceptor

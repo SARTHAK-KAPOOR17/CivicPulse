@@ -14,6 +14,15 @@ Change log, newest first. One entry per session. Lets the next session know what
 
 ---
 
+### 2026-12-17 · Day 3 · Complaint API
+- Files added: shared/status.js, api/src/services/{uploadService,complaintService}.js, api/src/routes/{uploads,complaints}.js
+- Files changed: api/src/index.js (mounts), api/package.json, docs
+- Behaviour change: POST /api/uploads/presign (503 if R2 env unset; signed 5 MB cap), POST /api/complaints, GET /mine, GET /:id (with audits), PATCH /:id/status. Officers may set only IN_PROGRESS/RESOLVED/REJECTED, only for their own department (admin: any). Each change = one transaction with an audit row. photoKey must start with complaints/<userId>/.
+- Not yet: Kafka publish (Day 6), rate limit (Day 5), SLA ZREM on resolve (Day 9). Complaints stay NEW until the workers exist (Day 7).
+- Commit(s): day3
+
+---
+
 ### 2026-12-17 · Day 2 · Auth
 - Files added: api/src/index.js, routes/auth.js, middleware/{auth,validate,error}.js
 - Files changed: api/package.json (deps + scripts), .env.example (API_PORT=4100, VITE urls), docs
