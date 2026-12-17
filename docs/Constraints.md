@@ -32,5 +32,6 @@ Hard rules for every session. If a task conflicts with a rule here, stop and ask
 - Dedup radius: 100 m, same category, last 7 days.
 
 ## Git
+- One branch per checklist day: `dayN-<slug>` cut from up-to-date `main`. Open a PR to `main` with `Closes #<issue>` (issue numbers = day numbers). Merge the PR (no direct commits to `main` except doc-only process changes).
 - One commit per checklist item, message: `dayN: <what>`.
 - Never commit `.env`, `node_modules`, build output or uploads.
