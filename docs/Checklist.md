@@ -14,11 +14,11 @@ Do ONE day at a time. Each item lists the files to touch and how to verify. Tick
 - **Verify (done):** `docker compose up -d` healthy; `npx prisma migrate dev` + seed works; `node shared/healthcheck.js` connects to all 4 stores.
 
 ### Day 2: Auth
-- [ ] `api/src/index.js` Express app, error middleware, `/health`
-- [ ] Register, login, refresh, logout, `/me` (bcrypt, JWT access 15 min, refresh 7 d httpOnly cookie)
-- [ ] `middleware/auth.js` with `requireRole(...roles)`
-- [ ] `middleware/validate.js` (Zod)
-- **Verify:** Postman/curl: register → login → `/me` works; officer route returns 403 for citizen.
+- [x] `api/src/index.js` Express app, error middleware, `/health`
+- [x] Register, login, refresh, logout, `/me` (bcrypt, JWT access 15 min, refresh 7 d httpOnly cookie)
+- [x] `middleware/auth.js` with `requireRole(...roles)`
+- [x] `middleware/validate.js` (Zod)
+- **Verify (done):** Postman/curl: register → login → `/me` works; officer route returns 403 for citizen.
 
 ### Day 3: Complaint API
 - [ ] `POST /uploads/presign` (R2, 5 MB, image types)

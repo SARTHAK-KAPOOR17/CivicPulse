@@ -5,17 +5,17 @@ Session handover. READ THIS FIRST every session. Update it at the end of every s
 ## Current state
 - Date: 17 Dec 2026
 - Phase: 1 (Core app)
-- Last completed checklist item: Day 1 (repo + infra), verified: compose healthy, migrate + seed OK (5 depts, 13 users), `node shared/healthcheck.js` connects to all 4 stores
+- Last completed checklist item: Day 2 (auth), verified with curl: register/login/me/refresh/logout, 403 for citizen on officer route
 - Repo: GitHub `SARTHAK-KAPOOR17/CivicPulse`, branch `main`, docs in `docs/`
-- What runs right now: `docker compose --env-file .env -f infra/docker-compose.yml up -d` (postgres 5433, mongo 27018, redis 6381, redpanda 19092, console 8081)
+- What runs right now: docker stack (see Day 1). API: `npm start -w api` (port 4100)
 - Seed logins: `admin@civicpulse.test`, `<dept>.officer1@civicpulse.test`, `citizen1@civicpulse.test`; password in `prisma/seed.js`
 
 ## Next task
-Checklist.md > Day 2: Auth. NOTE: port 4000 is held by another local container (faultline-api); set `API_PORT` to a free port (e.g. 4100) in `.env` and update `VITE_*` URLs.
+Checklist.md > Day 3: Complaint API (needs R2 creds for presign; without them, build + test the rest and ask Sarthak).
 
 ## Files relevant to the next task
-- `docs/MODELS.md` (API table), `docs/Constraints.md`, `docs/Decissions.md` (D16)
-- `shared/env.js`, `shared/prisma.js`
+- `docs/MODELS.md` (API table, Status enum), `docs/Flow.md` (state machine)
+- `api/src/middleware/*`, `api/src/index.js`, `shared/prisma.js`
 
 ## Open questions for Sarthak
 - LLM provider: Gemini or Groq? (default: Groq)

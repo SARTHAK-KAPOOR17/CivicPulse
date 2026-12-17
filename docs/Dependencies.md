@@ -29,10 +29,10 @@ Only these packages are allowed. Adding one needs a line here + a reason. Instal
 ## api/
 | Package | Version | Purpose |
 | --- | --- | --- |
-| express | | HTTP |
-| helmet, cors, cookie-parser | | Security / cookies |
+| express | 5.x (installed) | HTTP |
+| helmet, cors, cookie-parser | installed | Security / cookies |
 | bcrypt | 6.0.0 | Password hashing |
-| jsonwebtoken | | JWT |
+| jsonwebtoken | installed | JWT |
 | socket.io, @socket.io/redis-adapter | | Realtime |
 | @aws-sdk/client-s3, @aws-sdk/s3-request-presigner | | Cloudflare R2 presigned URLs |
 | multer | | Audio upload for transcribe |
